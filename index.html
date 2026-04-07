@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pengajuan KTP</title>
+</head>
+<div id="hasil" style="margin-top:20px; display:none; border:1px solid black; width:400px; padding:10px;">
+    <h3>Data Pengajuan:</h3>
+    <p id="output"></p>
+</div>
+<body>
+    <table align="center" style="border: solid black 2px; align="center">
+        <tr>
+            <td bgcolor="Red" colspan="2" align="center" style="color:white;">
+                Form Pengajuan KTP
+            </td>
+        </tr>
+        <form id="formKTP">
+            <tr>
+                <td>Nomor Pendaftaran</td>
+                <td style="display: flex; justify-content: space-around;">
+                    <input type="text" name="nomorPendaftaran1" size="1">
+                    <input type="text" name="nomorPendaftaran2" size="1">
+                    <input type="text" name="nomorPendaftaran3" size="1">
+                    <input type="text" name="nomorPendaftaran4" size="1">
+                    <input type="text" name="nomorPendaftaran5" size="1">
+                </td>
+            </tr>
+            <tr>
+                <td>Nama</td>
+                <td>
+                    <input type="text" name="nama"
+                    placeholder="Nama Lengkap">
+                </td>
+            </tr>
+            <tr>
+                <td>Alamat</td>
+                <td>
+                    <textarea name="alamat" id="alamat" cols="21" rows="2" name="alamat"
+                    placeholder="Alamat Lengkap"></textarea>
+                </td>
+            </tr>
+            <tr>
+                <td>Provinsi</td>
+                <td>
+                    <select name="provinsi">
+                    <option value="Sulawesi Selatan">Sulawesi Selatan</option>
+                    <option value="Sulawesi Tengah">Sulawesi Tengah</option>
+                    <option value="Sulawesi Barat">Sulawesi Barat</option>
+                    <option value="Sulawesi Tenggara">Sulawesi Tenggara</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>Kota
+                <td>
+                    <input type="text" name="Kota" size="7"
+                    placeholder="Kota">
+                    Kec.
+                        <input type="text" name="Kec." size="7"
+                        placeholder="Kecamatan">
+                </td>
+                </td>
+            </tr>
+            <tr>
+                <td>Jenis Kelamin</td>
+                <td>
+                    <input type="radio" id="Pria" value="Pria" name="jk">Pria
+                    <input type="radio" id="Wanita" value="Wanita" name="jk">Wanita
+                </td>
+            </tr>
+            <tr>
+                <td>Tempat/Tanggal Lahir</td>
+                <td>
+                    <input type="text" name="Tempat Lahir" placeholder="Tempat Lahir">
+                    <input type="date" name="tl" placeholder="mm/dd/yyyy">
+                </td>
+            </tr>
+            <tr>
+                <td>Kelengkapan Berkas</td>
+                    <td>
+                        <table>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" name="KelengkapanBerkas" value="FC KK"> FC KK
+                                </td>
+                                <td>
+                                    <input type="checkbox" name="KelengkapanBerkas" value="Surat Pengantar"> Surat Pengantar
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <input type="checkbox" name="KelengkapanBerkas" value="Pas Foto"> Pas Foto
+                                </td>
+                                <td>
+                                    <input type="checkbox" name="KelengkapanBerkas" value="Surat Domisili"> Surat Domisili
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+            </tr>
+            <tr>
+                <td>File Scan</td>
+                <td>
+                    <input type="file" name="file"><br>
+                </td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <button type="submit">Pengajuan</button>
+                    <button type="reset">Batal</button>
+                </td>
+            </tr>
+        </form>
+    </table>
+        <div id="halamanHasil" style="display:none;">
+            <h2 align="center">Hasil Pengajuan KTP</h2>
+
+            <table align="center" style="border: solid black 2px; align="center">
+                <tr>
+                    <td bgcolor="red" colspan="2" align="center">
+                        <font color="white"><b>Data Pengajuan</b></font>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Nomor Pendaftaran</td>
+                    <td>
+                        <input type="text" id="out1" size="1" readonly>
+                        <input type="text" id="out2" size="1" readonly>
+                        <input type="text" id="out3" size="1" readonly>
+                        <input type="text" id="out4" size="1" readonly>
+                        <input type="text" id="out5" size="1" readonly>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Nama</td>
+                    <td><input type="text" id="outNama" size="30" readonly></td>
+                </tr>
+
+                <tr>
+                    <td>Alamat</td>
+                    <td><textarea id="outAlamat" cols="30" rows="2" readonly></textarea></td>
+                </tr>
+
+                <tr>
+                    <td>Provinsi</td>
+                    <td><input type="text" id="outProvinsi" readonly></td>
+                </tr>
+
+                <tr>
+                    <td>Kota / Kecamatan</td>
+                    <td>
+                        <input type="text" id="outKota" size="10" readonly>
+                        <input type="text" id="outKec" size="10" readonly>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Jenis Kelamin</td>
+                    <td><input type="text" id="outJK" readonly></td>
+                </tr>
+
+                <tr>
+                    <td>Tempat/Tanggal Lahir</td>
+                    <td>
+                        <input type="text" id="outTempat" size="12" readonly>
+                        <input type="text" id="outTanggal" readonly>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Kelengkapan</td>
+                    <td><input type="text" id="outBerkas" size="30" readonly></td>
+                </tr>
+                <tr>
+                    <td>Foto</td>
+                    <td>
+                        <img id="outFoto" width="100" height="100">
+                    </td>
+            </tr>
+            </table>
+        </div>
+</body>
+</html>
+
+<script src="formpengajuanktptiara.js"></script>
